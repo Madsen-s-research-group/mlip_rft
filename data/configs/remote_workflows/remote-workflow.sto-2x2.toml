@@ -1,0 +1,167 @@
+# SrTiO3 2x2 surface active-learning workflow. Every iteration samples five
+# founder stoichiometries (Ti6O6, Ti6O7, Ti6O8, Ti7O8, Ti7O9), 10 runs each
+# (50 total, the example array size). Iterations 0-4 select
+# 5 per stoichiometry, evaluate them with VASP, and train with 1 new
+# validation structure per stoichiometry per iteration. Iteration 5 selects
+# all 10 per stoichiometry and stops there (campaign.final_stage =
+# "selector"); its VASP evaluation is set up separately. Paths are resolved
+# relative to this file.
+
+schema_version = 1
+
+[workflow]
+initial_model = "../../../models/mace-matpes-r2scan-0.model"
+
+[[stages]]
+name = "sampler"
+actor = "mlip_rft.remote_handler:CmaesSampler"
+combine = false
+output_extension = "extxyz"
+
+[stages.settings]
+remote_alias = "gpu-cluster"
+remote_savepath = "/path/to/remote/sto-2x2-gpu/"
+loop_time = 30.0
+n_processors = 1
+num_parallel = 6
+
+[stages.settings.cluster]
+remote_machine = "gpu-cluster"
+partition = "GPU_PARTITION"
+conda_env = "mlip-rft"
+conda_source = "/path/to/gpu/micromamba"
+conda_env_dir = "/path/to/gpu/envs"
+savepath = "/path/to/remote/sto-2x2-gpu/"
+template = "datalab.sh.j2"
+slurm_header_add = """
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=8G
+#SBATCH --time=12:00:00
+"""
+
+[stages.archive]
+kind = "sampling"
+
+[[stages]]
+name = "selector"
+actor = "mlip_rft.selector:EnergyBinSelectorActor"
+combine = false
+output_extension = "extxyz"
+
+[stages.settings]
+n_configs = 5
+n_configs_by_iteration = [5, 5, 5, 5, 5, 10]
+group_key = "cmaes_stoichiometry"
+initial_bin_width = 0.5
+shrink_factor = 0.8
+minimum_bin_width = 1.0e-6
+energy_info_keys = ["REF_energy"]
+
+[stages.archive]
+kind = "selection"
+eligible_roles = ["relaxed_winner"]
+
+[[stages]]
+name = "evaluator"
+actor = "mlip_rft.rft_remote_handler:RemoteVaspEvaluator"
+combine = false
+output_extension = "extxyz"
+
+[stages.settings]
+remote_alias = "vasp-cluster"
+remote_savepath = "/path/to/remote/sto-2x2-vasp/"
+num_parallel = 25
+n_processors = 32
+loop_time = 30.0
+required_fraction = 1.0
+launcher = "mpirun -np"
+
+[stages.settings.incar_kwargs]
+pp = "./PBE"
+encut = 440
+ediff = 1.0e-5
+metagga = "R2SCAN"
+ialgo = 38
+ibrion = -1
+ismear = 0
+sigma = 0.02
+nelm = 200
+nelmdl = -10
+nelmin = 6
+nsw = 0
+ncore = 4
+kpar = 2
+kpts = [2, 2, 1]
+gamma = false
+lasph = true
+lcharg = false
+lwave = false
+lmix_tau = true
+lreal = "Auto"
+
+[stages.settings.cluster]
+remote_machine = "vasp-cluster"
+partition = "CPU_PARTITION"
+conda_env = "vasp_handler"
+conda_source = "/path/to/vasp/micromamba"
+conda_env_dir = "/path/to/vasp/envs"
+savepath = "/path/to/remote/sto-2x2-vasp/"
+template = "dirona.sh.j2"
+slurm_header_add = """
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=32
+#SBATCH --cpus-per-task=1
+#SBATCH --hint=nomultithread
+#SBATCH --mem=32G
+"""
+
+[stages.settings.cluster.environment]
+vasp = """
+module purge
+module load vasp/6.5.1
+export VASP_PP_PATH="$PAW_DIR"
+"""
+
+[stages.archive]
+kind = "vasp"
+selection_stage = "selector"
+method_identifier = "vasp/6.5.1-r2scan-normal-2x2x1"
+training_data_iterations = [0, 1, 2, 3, 4]
+
+[[stages]]
+name = "trainer"
+actor = "mlip_rft.rft_remote_handler:MaceLoraTrainer"
+combine = false
+output_extension = "model"
+
+[stages.settings]
+remote_alias = "gpu-cluster"
+remote_savepath = "/path/to/remote/sto-2x2-gpu/"
+config_file = "../trainings/mace-lora.sto-2x2.yaml"
+foundation_model = "../../../models/mace-matpes-r2scan-0.model"
+lora_rank = 8
+lora_alpha = 4.0
+E0s = "foundation"
+loop_time = 30.0
+n_processors = 1
+
+[stages.settings.cluster]
+remote_machine = "gpu-cluster"
+partition = "GPU_PARTITION"
+conda_env = "mlip-rft"
+conda_source = "/path/to/gpu/micromamba"
+conda_env_dir = "/path/to/gpu/envs"
+savepath = "/path/to/remote/sto-2x2-gpu/"
+template = "datalab.sh.j2"
+slurm_header_add = """
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=32G
+#SBATCH --time=12:00:00
+"""
+
+[stages.training_verification]
+evaluator_stage = "evaluator"
+validation_per_stoichiometry = 1
+validation_seed = 20261013

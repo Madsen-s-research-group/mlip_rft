@@ -1,0 +1,13 @@
+# Paths and LoRA controls are supplied by MaceLoraTrainer for each remote job.
+model: ScaleShiftMACE
+device: cuda
+default_dtype: float64
+batch_size: 4
+valid_batch_size: 1
+max_num_epochs: 100
+ema: true
+ema_decay: 0.995
+energy_weight: 1.0
+forces_weight: 1.0
+energy_key: REF_energy
+forces_key: REF_forces

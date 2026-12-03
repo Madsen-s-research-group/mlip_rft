@@ -1,0 +1,76 @@
+# Final VASP evaluation of the sto-2x2 iteration-5 relaxed winners (50 structures,
+# 10 per stoichiometry), run with mlip-rft-stage. Same R2SCAN single-point setup
+# as the campaign evaluator in remote-workflow.sto-2x2.toml, plus projected DOS
+# (LORBIT = 11, NEDOS = 4001) and wavefunctions in HDF5 (LWAVE, LH5) for later
+# electronic-structure analysis and STM simulations. The payload moves each
+# vaspwave.h5 to $MLIP_RFT_WAVE_KEEP_DIR/<stoms_structure_id>/ on the VASP resource, so
+# collection does not download the wavefunctions. Paths are resolved relative
+# to this file.
+
+schema_version = 1
+
+[[stages]]
+name = "evaluator"
+actor = "mlip_rft.rft_remote_handler:RemoteVaspEvaluator"
+combine = false
+output_extension = "extxyz"
+
+[stages.settings]
+remote_alias = "vasp-cluster"
+remote_savepath = "/path/to/remote/sto-2x2-final/"
+num_parallel = 8
+n_processors = 32
+loop_time = 30.0
+required_fraction = 1.0
+launcher = "mpirun -np"
+singlepoint_script = "../../remote_payloads/dft_singlepoint_keep_wave.py"
+
+[stages.settings.incar_kwargs]
+pp = "./PBE"
+encut = 440
+ediff = 1.0e-5
+metagga = "R2SCAN"
+ialgo = 38
+ibrion = -1
+ismear = 0
+sigma = 0.02
+nelm = 200
+nelmdl = -10
+nelmin = 6
+nsw = 0
+ncore = 4
+kpar = 2
+kpts = [2, 2, 1]
+gamma = false
+lasph = true
+lcharg = false
+lwave = true
+lh5 = true
+lorbit = 11
+nedos = 4001
+lmix_tau = true
+lreal = "Auto"
+
+[stages.settings.cluster]
+remote_machine = "vasp-cluster"
+partition = "CPU_PARTITION"
+conda_env = "vasp_handler"
+conda_source = "/path/to/vasp/micromamba"
+conda_env_dir = "/path/to/vasp/envs"
+savepath = "/path/to/remote/sto-2x2-final/"
+template = "dirona.sh.j2"
+slurm_header_add = """
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=32
+#SBATCH --cpus-per-task=1
+#SBATCH --hint=nomultithread
+#SBATCH --mem=32G
+"""
+
+[stages.settings.cluster.environment]
+vasp = """
+module purge
+module load vasp/6.5.1
+export VASP_PP_PATH="$PAW_DIR"
+export MLIP_RFT_WAVE_KEEP_DIR="/path/to/remote/sto-2x2-waves"
+"""

@@ -1,0 +1,35 @@
+# Five sampling -> selection -> VASP -> training cycles across five founder
+# stoichiometries (Ti6O6, Ti6O7, Ti6O8, Ti7O8, Ti7O9) sampled together within
+# each iteration, plus a final sampling -> selection cycle that keeps every
+# relaxed winner for a separately configured VASP evaluation. Paths are
+# resolved relative to this file.
+
+schema_version = 1
+
+[campaign]
+label = "sto-2x2"
+ledger = "../../../results/sto-2x2.ledger"
+working_directory = "../../../results/sto-2x2-work"
+iteration_manifests = [
+    "../iterations/iteration.sto-2x2.toml",
+    "../iterations/iteration.sto-2x2-001.toml",
+    "../iterations/iteration.sto-2x2-002.toml",
+    "../iterations/iteration.sto-2x2-003.toml",
+    "../iterations/iteration.sto-2x2-004.toml",
+    "../iterations/iteration.sto-2x2-005.toml",
+]
+remote_workflow = "../remote_workflows/remote-workflow.sto-2x2.toml"
+entry_stage = "sampler"
+final_stage = "selector"
+
+[campaign.archive_policy]
+enabled = true
+allow_equivalent_atoms = true
+
+[campaign.recovery_policy]
+enabled = true
+minimum_successful_count = 25
+
+[campaign.training_verification]
+energy_tolerance = 1e-8
+forces_tolerance = 1e-8

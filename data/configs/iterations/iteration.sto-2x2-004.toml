@@ -1,0 +1,312 @@
+schema_version = 1
+
+[iteration]
+id = "iteration_004"
+master_seed = 9205
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+output_dir = "../../../results/sto-2x2-work/iteration_004"
+label = "evolution"
+
+[execution]
+device = "cuda"
+default_dtype = "float32"
+
+[[runs]]
+id = "run_000"
+founder_seed = 866080742
+evolve_seed = 922190328
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_001"
+founder_seed = 3477059693
+evolve_seed = 1787669404
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_002"
+founder_seed = 783872220
+evolve_seed = 3779066195
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_003"
+founder_seed = 1177660116
+evolve_seed = 2658728583
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_004"
+founder_seed = 4293805326
+evolve_seed = 4184027449
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_005"
+founder_seed = 3853885128
+evolve_seed = 4125938916
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_006"
+founder_seed = 2151599632
+evolve_seed = 3466614495
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_007"
+founder_seed = 3379944029
+evolve_seed = 1336464450
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_008"
+founder_seed = 1481742665
+evolve_seed = 628866854
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_009"
+founder_seed = 2768429874
+evolve_seed = 908128898
+sampling_config = "../sampling/sampling.sto_2x2_ti6o6.toml"
+
+[[runs]]
+id = "run_010"
+founder_seed = 3835399113
+evolve_seed = 3528787788
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_011"
+founder_seed = 2567118454
+evolve_seed = 2722124234
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_012"
+founder_seed = 3692861832
+evolve_seed = 3589667118
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_013"
+founder_seed = 980147990
+evolve_seed = 2860432961
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_014"
+founder_seed = 917524038
+evolve_seed = 1255937342
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_015"
+founder_seed = 2067848695
+evolve_seed = 2475927074
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_016"
+founder_seed = 3785938470
+evolve_seed = 2069272804
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_017"
+founder_seed = 285505775
+evolve_seed = 239907544
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_018"
+founder_seed = 1384664923
+evolve_seed = 243673668
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_019"
+founder_seed = 1128125782
+evolve_seed = 1692092259
+sampling_config = "../sampling/sampling.sto_2x2_ti6o7.toml"
+
+[[runs]]
+id = "run_020"
+founder_seed = 149224241
+evolve_seed = 132918562
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_021"
+founder_seed = 1946862476
+evolve_seed = 802283235
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_022"
+founder_seed = 2443113972
+evolve_seed = 3270958358
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_023"
+founder_seed = 1120021820
+evolve_seed = 2611423261
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_024"
+founder_seed = 2020683876
+evolve_seed = 3879407737
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_025"
+founder_seed = 3057524487
+evolve_seed = 1409267292
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_026"
+founder_seed = 73698483
+evolve_seed = 2786769835
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_027"
+founder_seed = 3458275611
+evolve_seed = 444566974
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_028"
+founder_seed = 2288678933
+evolve_seed = 2726451367
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_029"
+founder_seed = 403757684
+evolve_seed = 2408050735
+sampling_config = "../sampling/sampling.sto_2x2_ti6o8.toml"
+
+[[runs]]
+id = "run_030"
+founder_seed = 1151361259
+evolve_seed = 4192072490
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_031"
+founder_seed = 2450541156
+evolve_seed = 2818682195
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_032"
+founder_seed = 1008007734
+evolve_seed = 816877534
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_033"
+founder_seed = 281481492
+evolve_seed = 3609717201
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_034"
+founder_seed = 1088509327
+evolve_seed = 1114895082
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_035"
+founder_seed = 1365217661
+evolve_seed = 3008836530
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_036"
+founder_seed = 2608522890
+evolve_seed = 4205129652
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_037"
+founder_seed = 2227197235
+evolve_seed = 3624830696
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_038"
+founder_seed = 2108015016
+evolve_seed = 1158331933
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_039"
+founder_seed = 258266733
+evolve_seed = 1977094295
+sampling_config = "../sampling/sampling.sto_2x2_ti7o8.toml"
+
+[[runs]]
+id = "run_040"
+founder_seed = 1846364040
+evolve_seed = 88553391
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_041"
+founder_seed = 707975153
+evolve_seed = 1257830421
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_042"
+founder_seed = 1493321405
+evolve_seed = 2911779982
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_043"
+founder_seed = 3205499234
+evolve_seed = 576924948
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_044"
+founder_seed = 2295718245
+evolve_seed = 576350910
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_045"
+founder_seed = 979543636
+evolve_seed = 2047460284
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_046"
+founder_seed = 256960313
+evolve_seed = 514107603
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_047"
+founder_seed = 1197625093
+evolve_seed = 3709136389
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_048"
+founder_seed = 757175826
+evolve_seed = 4249933978
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"
+
+[[runs]]
+id = "run_049"
+founder_seed = 2264043154
+evolve_seed = 3583020814
+sampling_config = "../sampling/sampling.sto_2x2_ti7o9.toml"

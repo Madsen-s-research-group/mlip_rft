@@ -1,0 +1,25 @@
+schema_version = 1
+
+[geometry]
+cutoff = 0.6
+bulk_range = [0.4, 0.6]
+
+[founder]
+config = "../founders/founder.sto_2x2_ti7o9.toml"
+
+[evolve]
+step_size = 0.25
+population_size = 50
+generations = 750
+loss_threshold = -1000000.0
+max_resampling_attempts = 1000000
+
+[recording]
+save_nth = 500
+keep_history = false
+keep_trajectory = false
+
+[relax]
+fmax = 0.001
+steps = 1000
+reflect_full_slab = true

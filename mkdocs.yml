@@ -1,0 +1,16 @@
+site_name: MLIP RFT
+site_description: Active-learning MACE LoRA fine-tuning for STO 2×2 surfaces
+theme:
+  name: readthedocs
+plugins:
+  - search
+  - mermaid2
+nav:
+  - Overview: index.md
+  - Remote setup: remote-setup.md
+  - STO 2×2 protocol: sto-2x2-campaign-setup.md
+  - Configuration: campaigns.md
+  - Running campaigns: running-campaigns.md
+  - Analysing campaigns: analysing-campaigns.md
+  - VASP settings: vasp-settings.md
+  - Limitations: limitations.md

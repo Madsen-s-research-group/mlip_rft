@@ -1,0 +1,83 @@
+[project]
+name = "mlip-rft"
+version = "0.3.0"
+description = "MLIP remote fine-tuning"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = "==3.11.*"
+dependencies = [
+    "ase>=3.29.0",
+    "clinamen2>=2025.7.1",
+    "ipykernel>=7.3.0",
+    "mace-torch==0.3.15",
+    "numpy>=2.4.6",
+    "remote_handler[dev] @ git+https://github.com/nunglert/remote_handler.git@v0.8.0",
+    "stoms[vasp]>=0.6.0,<1.0.0",
+    "torch>=2.13.0",
+    "torchvision>=0.28.0",
+    "tqdm>=4.67.1",
+]
+
+[project.scripts]
+mlip-rft-founder = "mlip_rft.workflow:founder_main"
+mlip-rft-evolve = "mlip_rft.workflow:evolve_main"
+mlip-rft-relax = "mlip_rft.workflow:relax_main"
+mlip-rft-add-runs = "mlip_rft.workflow_config:add_runs_main"
+mlip-rft-add-iteration = "mlip_rft.workflow_config:add_iteration_main"
+mlip-rft-prepare-runs = "mlip_rft.workflow_config:prepare_iteration_runs_main"
+mlip-rft-run-campaign = "mlip_rft.rft_remote_handler:run_campaign_main"
+mlip-rft-stage = "mlip_rft.standalone_stage:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.0",
+    "pre-commit>=4.6.0",
+    "pytest>=9.1.1",
+    "ruff>=0.9",
+]
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-mermaid2-plugin>=1.2",
+]
+
+[tool.ruff]
+line-length = 79
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mlip_rft"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+exclude = [
+    "\\.venv/",
+    "build/",
+]
+
+[[tool.mypy.overrides]]
+module = "clinamen2.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "tqdm.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "remote_handler.*"
+ignore_missing_imports = true
+
+[project.urls]
+Repository = "https://github.com/Madsen-s-research-group/mlip_rft"
+Documentation = "https://Madsen-s-research-group.github.io/mlip_rft/"

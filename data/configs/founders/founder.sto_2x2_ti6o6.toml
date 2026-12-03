@@ -1,0 +1,43 @@
+bulk_cell = "../../inputs/POSCAR_STO_slab_1x1"
+
+[atom_types]
+A = "Sr"
+B = "Ti"
+C = "O"
+
+[min_dists]
+B_B = 2.5
+B_C = 1.8
+C_C = 1.4
+
+[supercell]
+transformation_matrix = [[2, 0, 0], [0, 2, 0], [0, 0, 1]]
+surface_normal = [0, 0, 1]
+
+[adatoms]
+BC2 = 0
+BC = 6
+B = 0
+C = 0
+
+[building_blocks.BC2]
+bond_length = 1.7
+bond_angle = 109.5
+
+[building_blocks.BC]
+bond_length = 1.7
+
+[slab]
+sym_cutoff = 0.75
+height_cutoff = 35.5475
+
+[placement]
+layer_tolerance = 1.0
+distance_to_overlayer = 1.7
+match_type = "O"
+random_in_plane = false
+
+[resolution]
+max_attempts = 30
+dampening = 0.1
+rattle = 0.1
