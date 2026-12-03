@@ -17,7 +17,7 @@ They may be on the same cluster if the configuration is adjusted accordingly.
 
 ## Remote software
 
-On the GPU resource, install this checkout in a Python 3.11 environment named
+On the GPU resource, install this checkout in a Python 3.11 (or newer) environment named
 `mlip-rft`, with the same project/dependency versions as the local installation.
 The GPU software stack must support the installed PyTorch and MACE versions.
 The Conda installation route in the README is suitable for remote environments;

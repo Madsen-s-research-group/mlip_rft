@@ -19,7 +19,7 @@ evaluation. See the [campaign protocol](docs/sto-2x2-campaign-setup.md).
 
 ### Install with uv (default)
 
-Requirements: Git, Python 3.11, and [uv](https://docs.astral.sh/uv/).
+Requirements: Git, Python 3.11 or newer, and [uv](https://docs.astral.sh/uv/).
 From a clone of this repository:
 
 ```bash
@@ -42,7 +42,7 @@ remote resources.
 
 ### Install with Conda instead
 
-Use Conda to provide Python 3.11 and pip, then install this checkout with pip:
+Use Conda to provide Python (3.11 or newer) and pip, then install this checkout with pip:
 
 ```bash
 conda create --name mlip-rft python=3.11 pip

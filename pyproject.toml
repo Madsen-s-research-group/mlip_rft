@@ -1,10 +1,10 @@
 [project]
 name = "mlip-rft"
-version = "0.3.0"
+version = "0.3.1"
 description = "MLIP remote fine-tuning"
 readme = "README.md"
 license = {file = "LICENSE"}
-requires-python = "==3.11.*"
+requires-python = ">=3.11"
 dependencies = [
     "ase>=3.29.0",
     "clinamen2>=2025.7.1",
